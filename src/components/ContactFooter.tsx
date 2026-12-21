@@ -10,7 +10,7 @@ interface ContactFooterProps {
 export const ContactFooter: React.FC<ContactFooterProps> = ({ profile }) => {
   return (
     <footer id="contact" className="bg-white no-print-on-artifact">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="rounded-2xl border border-slate-200 border-t-4 border-t-[#1d4ed8] bg-[#f8fafc] p-7 shadow-editorial sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">

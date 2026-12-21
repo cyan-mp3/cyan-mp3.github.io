@@ -3,17 +3,6 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      colors: {
-        editorial: {
-          ink: '#0f172a',
-          slate: '#1e293b',
-          mist: '#f8fafc',
-          surface: '#f1f5f9',
-          cobalt: '#1d4ed8',
-          cobaltDark: '#1e40af',
-          cobaltSoft: '#eff6ff',
-        },
-      },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckSquare,
@@ -32,21 +32,45 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
     'd1-2': true,
   });
 
+  const printTimeoutRef = useRef<number | null>(null);
+
   useEffect(() => {
     const cleanupPrintTarget = () => {
       delete document.body.dataset.printTarget;
     };
+
+    const printMediaQuery = window.matchMedia('print');
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) {
+        cleanupPrintTarget();
+      }
+    };
+
     window.addEventListener('afterprint', cleanupPrintTarget);
-    return () => window.removeEventListener('afterprint', cleanupPrintTarget);
+    if (typeof printMediaQuery.addEventListener === 'function') {
+      printMediaQuery.addEventListener('change', handleMediaChange);
+    }
+
+    return () => {
+      if (printTimeoutRef.current !== null) {
+        window.clearTimeout(printTimeoutRef.current);
+      }
+      window.removeEventListener('afterprint', cleanupPrintTarget);
+      if (typeof printMediaQuery.removeEventListener === 'function') {
+        printMediaQuery.removeEventListener('change', handleMediaChange);
+      }
+      cleanupPrintTarget();
+    };
   }, []);
 
   const handlePrintArtifact = (target: 'pms-job-aid' | 'onboarding-roadmap') => {
     document.body.dataset.printTarget = target;
-    window.setTimeout(() => {
+    if (printTimeoutRef.current !== null) {
+      window.clearTimeout(printTimeoutRef.current);
+    }
+    printTimeoutRef.current = window.setTimeout(() => {
+      printTimeoutRef.current = null;
       window.print();
-      window.setTimeout(() => {
-        delete document.body.dataset.printTarget;
-      }, 400);
     }, 60);
   };
 
@@ -102,13 +126,14 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
           </div>
         </div>
 
-        <div className="mt-10 space-y-12">
+        <div className="artifact-print-list mt-10 space-y-12">
           {/* =====================================================================
               ARTIFACT 1: TIERED PMS QUICK-START & DEEP REFERENCE JOB AID
              ===================================================================== */}
           <div
+            id={pmsJobAid.id}
             data-artifact-card="pms-job-aid"
-            className={`artifact-print-surface overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
+            className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
               focusedArtifact === 'pms-job-aid'
                 ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
                 : 'border-slate-200'
@@ -153,14 +178,13 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
 
               {/* Tier Toggle Controls (screen only) */}
               <div
-                role="tablist"
+                role="group"
                 aria-label="Select PMS Job Aid Tier"
                 className="print-hidden mt-5 flex flex-wrap items-center gap-2"
               >
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={pmsView === 'tier-1'}
+                  aria-pressed={pmsView === 'tier-1'}
                   onClick={() => setPmsView('tier-1')}
                   className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                     pmsView === 'tier-1'
@@ -172,8 +196,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={pmsView === 'tier-2'}
+                  aria-pressed={pmsView === 'tier-2'}
                   onClick={() => setPmsView('tier-2')}
                   className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                     pmsView === 'tier-2'
@@ -185,8 +208,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={pmsView === 'both'}
+                  aria-pressed={pmsView === 'both'}
                   onClick={() => setPmsView('both')}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
                     pmsView === 'both'
@@ -345,8 +367,9 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
               ARTIFACT 2: 48–72 HOUR NEW-HIRE ONBOARDING ROADMAP
              ===================================================================== */}
           <div
+            id={onboardingRoadmap.id}
             data-artifact-card="onboarding-roadmap"
-            className={`artifact-print-surface overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
+            className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
               focusedArtifact === 'onboarding-roadmap'
                 ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
                 : 'border-slate-200'
@@ -392,7 +415,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
               {/* Interactive Progress Bar & Day Tabs (screen only) */}
               <div className="print-hidden mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Onboarding Roadmap Days"
                   className="flex flex-wrap items-center gap-2"
                 >
@@ -403,8 +426,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                       <button
                         key={day.id}
                         type="button"
-                        role="tab"
-                        aria-selected={isSelected}
+                        aria-pressed={isSelected}
                         onClick={() => setActiveDay(day.id)}
                         className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
                           isSelected
@@ -506,11 +528,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                           </div>
                           <div className="flex-1">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <p
-                                className={`text-sm font-semibold ${
-                                  isChecked ? 'text-[#0f172a]' : 'text-[#0f172a]'
-                                }`}
-                              >
+                              <p className="text-sm font-semibold text-[#0f172a]">
                                 {item.task}
                               </p>
                               <div className="flex flex-wrap items-center gap-1.5">

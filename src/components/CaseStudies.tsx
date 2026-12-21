@@ -65,14 +65,13 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
 
           {/* Filter Pills */}
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter case studies"
             className="flex flex-wrap items-center gap-2"
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={selectedFilter === 'all'}
+              aria-pressed={selectedFilter === 'all'}
               onClick={() => setSelectedFilter('all')}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedFilter === 'all'
@@ -87,8 +86,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
               <button
                 key={cs.id}
                 type="button"
-                role="tab"
-                aria-selected={selectedFilter === cs.id}
+                aria-pressed={selectedFilter === cs.id}
                 onClick={() => setSelectedFilter(cs.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   selectedFilter === cs.id
@@ -96,12 +94,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
                     : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8]'
                 }`}
               >
-                {cs.numberLabel.replace('Case Study ', '')} ·{' '}
-                {cs.id === 'opera-pms-rollout'
-                  ? 'Oracle Opera PMS'
-                  : cs.id === 'onboarding-sop-cross-training'
-                    ? '48–72 Hr Onboarding'
-                    : 'Moderator Cohorts'}
+                {cs.numberLabel.replace('Case Study ', '')} · {cs.shortLabel}
               </button>
             ))}
           </div>
@@ -168,7 +161,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
                   {/* Interactive Stage Stepper Bar */}
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
                     <div
-                      role="tablist"
+                      role="group"
                       aria-label={`${study.title} stages`}
                       className="flex flex-wrap items-center gap-1.5"
                     >
@@ -178,8 +171,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
                           <button
                             key={stage.key}
                             type="button"
-                            role="tab"
-                            aria-selected={isActive}
+                            aria-pressed={isActive}
                             onClick={() => setCardStage(study.id, stage.key)}
                             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                               isActive
@@ -204,7 +196,7 @@ export const CaseStudies: React.FC<CaseStudiesProps> = ({
 
                     {study.linkedArtifactId && study.linkedArtifactLabel && (
                       <a
-                        href="#artifacts"
+                        href={`#${study.linkedArtifactId}`}
                         onClick={() => onSelectArtifact?.(study.linkedArtifactId!)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d4ed8] hover:text-[#1e40af] hover:underline"
                       >

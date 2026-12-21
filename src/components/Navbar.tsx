@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ExternalLink, Menu, X } from 'lucide-react';
 import { NavItem } from '../data/portfolioData';
 import { CopyEmailButton } from './CopyEmailButton';
@@ -17,6 +17,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   navigation,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md no-print-on-artifact print-hidden">
@@ -50,32 +61,42 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </nav>
 
-        <div className="hidden sm:flex shrink-0 items-center gap-2.5">
-          <a
-            href={linkedInUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#1e293b] transition-colors hover:border-[#1d4ed8]/40 hover:bg-blue-50 hover:text-[#1d4ed8]"
-          >
-            <span>LinkedIn</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <CopyEmailButton email={email} variant="subtle" showAddress={false} className="shrink-0 whitespace-nowrap" />
-        </div>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <div className="hidden sm:flex shrink-0 items-center gap-2.5">
+            <a
+              href={linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#1e293b] transition-colors hover:border-[#1d4ed8]/40 hover:bg-blue-50 hover:text-[#1d4ed8]"
+            >
+              <span>LinkedIn</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <CopyEmailButton email={email} variant="subtle" showAddress={false} className="shrink-0 whitespace-nowrap" />
+          </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label="Toggle navigation menu"
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-[#0f172a] hover:bg-slate-100 lg:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-panel"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-[#0f172a] hover:bg-slate-100 lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden">
+        <div
+          id="mobile-navigation-panel"
+          className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
+        >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {navigation.map((item) => (
               <a

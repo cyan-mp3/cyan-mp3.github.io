@@ -64,6 +64,8 @@ export const VideoWalkthrough: React.FC<VideoWalkthroughProps> = ({ videoConfig 
                   <iframe
                     src={normalizedEmbedUrl}
                     title={videoConfig.heading}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     className="h-full w-full"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowFullScreen

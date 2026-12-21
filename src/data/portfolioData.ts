@@ -34,6 +34,7 @@ export interface CaseStudyOrganization {
 export interface CaseStudy {
   id: string;
   numberLabel: string;
+  shortLabel: string;
   category: string;
   title: string;
   subtitle: string;
@@ -265,6 +266,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'opera-pms-rollout',
       numberLabel: 'Case Study 01',
+      shortLabel: 'Oracle Opera PMS',
       category: 'Systems Enablement & Change Management',
       title: 'Oracle Opera PMS Rollout & Tiered Job Aids',
       subtitle:
@@ -331,6 +333,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'onboarding-sop-cross-training',
       numberLabel: 'Case Study 02',
+      shortLabel: '48–72 Hr Onboarding',
       category: 'Onboarding Architecture & Cross-Training',
       title: '48–72 Hour New-Hire Onboarding SOP & Cross-Training',
       subtitle:
@@ -402,6 +405,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'remote-moderator-cohorts',
       numberLabel: 'Case Study 03',
+      shortLabel: 'Moderator Cohorts',
       category: 'Remote Cohort Facilitation & Governance Curriculum',
       title: 'Scaling Remote Volunteer Moderator Cohorts & Safety Guides',
       subtitle:

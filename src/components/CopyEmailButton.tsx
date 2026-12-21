@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Mail } from 'lucide-react';
 
 interface CopyEmailButtonProps {
@@ -15,12 +15,31 @@ export const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({
   className = '',
 }) => {
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
+
+  const markCopied = () => {
+    setCopied(true);
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+    }
+    resetTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      resetTimerRef.current = null;
+    }, 2200);
+  };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      markCopied();
     } catch {
       const textarea = document.createElement('textarea');
       textarea.value = email;
@@ -30,8 +49,7 @@ export const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({
       textarea.select();
       document.execCommand('copy');
       document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      markCopied();
     }
   };
 
@@ -51,13 +69,26 @@ export const CopyEmailButton: React.FC<CopyEmailButtonProps> = ({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={`Copy email address ${email}`}
+      aria-label={
+        copied ? `Copied ${email} to clipboard` : `Copy email address ${email}`
+      }
       className={`${baseStyles} ${variantStyles} ${className}`}
     >
       {copied ? (
         <>
-          <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-          <span className={variant === 'primary' ? 'text-white' : 'text-emerald-700 font-semibold'}>
+          <Check
+            className={`h-4 w-4 shrink-0 ${
+              variant === 'primary' ? 'text-white' : 'text-emerald-600'
+            }`}
+            aria-hidden="true"
+          />
+          <span
+            className={
+              variant === 'primary'
+                ? 'font-semibold text-white'
+                : 'font-semibold text-emerald-700'
+            }
+          >
             Copied email
           </span>
         </>
