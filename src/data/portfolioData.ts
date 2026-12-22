@@ -194,9 +194,9 @@ export const portfolioData: PortfolioData = {
     linkedInUrl: 'https://www.linkedin.com/in/dylanschaffer',
     linkedInDisplay: 'linkedin.com/in/dylanschaffer',
     heroTagline:
-      'Turning complex systems rollouts and frontline SOPs into structured, day-one operational readiness.',
+      'I build training and documentation that hold up on a live shift.',
     heroSummary:
-      'L&D and operational enablement practitioner specializing in enterprise software rollouts, tiered job aids, 48–72 hour new-hire and manager onboarding roadmaps, and cohort-based remote facilitation across hospitality, property operations, and large-scale online communities.',
+      "I've led training across busy hotels, property management teams, and large remote volunteer groups. Most of that work starts the same way—taking complicated software rollouts and everyday SOPs and turning them into clear job aids and hands-on practice people can use without guessing.",
   },
 
   navigation: [
@@ -212,52 +212,52 @@ export const portfolioData: PortfolioData = {
     {
       value: '48–72 hr',
       label: 'Structured New-Hire Ramp SOP',
-      context: 'Sequenced onboarding & cross-training across 20+ hospitality staff and property leadership',
+      context: 'Day-by-day onboarding that moves new hires from watching a shift to running it solo.',
     },
     {
       value: '100+',
       label: 'Remote Moderators Onboarded',
-      context: 'Facilitated in cohorts of 8–12 while sustaining a 20–30+ active moderator roster',
+      context: 'Trained in remote cohorts of 8–12 to sustain an active roster of 20–30+ volunteers across time zones.',
     },
     {
       value: 'Tier 1 & 2',
       label: 'Oracle Opera PMS Enablement',
-      context: 'Role-based daily quick-starts & deep-reference job aids built for a 5-person core team',
+      context: 'Quick-start sheets for routine desk work paired with deeper reference guides for rare billing and room snags.',
     },
     {
       value: '20+ & 5-Person',
       label: 'Multi-Site & Core Team Scope',
-      context: 'Frontline staff cross-training, 5-person core teams, and new property manager onboarding',
+      context: 'Hands-on training spanning larger hotel crews, compact property teams, and incoming property managers.',
     },
   ],
 
   videoConfig: {
     embedUrl: null,
     durationBadge: '2–3 Min Facilitation Walkthrough',
-    heading: 'Facilitation & Enablement Walkthrough',
+    heading: 'A Quick Tour of How I Build Training',
     subheading:
-      'A concise 2–3 minute tour of how I structure systems rollouts, design tiered job aids for live operational shifts, and verify 48–72 hour learner readiness.',
+      'In 2–3 minutes, I walk through a real workflow from start to finish—how I decide what goes on the page and how I test whether it works.',
     previewStatusLabel: 'Walkthrough Slot Configured · Ready for Loom / YouTube Embed',
     previewSummary:
-      'This walkthrough slot is wired directly to videoConfig.embedUrl in portfolioData.ts. In the meantime, explore the interactive case studies and live printable job aids directly below.',
+      "I'll be posting a short walkthrough video here soon. Until then, you can scroll down to read the full case studies and click through the live sample job aids.",
     chapters: [
       {
         timestamp: '0:00 – 0:45',
-        title: 'Diagnosing Shift-Level Friction',
+        title: 'Finding Where Shifts Stall',
         summary:
-          'Separating high-frequency frontline tasks from edge-case troubleshooting before designing training.',
+          'How I watch a busy shift to pinpoint which errors happen often and which ones cause the biggest downstream headaches.',
       },
       {
         timestamp: '0:45 – 1:45',
-        title: 'Tier 1 vs. Tier 2 Job Aid Architecture',
+        title: 'Splitting Quick-Starts from Deep Reference',
         summary:
-          'How dual-tier documentation supports live Oracle Opera PMS workflows without overwhelming staff.',
+          'Why I keep everyday steps on one clean sheet and move complex exceptions into a separate playbook.',
       },
       {
         timestamp: '1:45 – 2:30',
-        title: '48–72 Hour Verification & Cohort Calibration',
+        title: 'Checking Readiness Before Going Solo',
         summary:
-          'Using milestone sign-offs and scenario calibration (cohorts of 8–12) to confirm independent readiness.',
+          'How I use live practice and shift sign-offs to make sure people can handle the work on their own.',
       },
     ],
   },
@@ -270,7 +270,7 @@ export const portfolioData: PortfolioData = {
       category: 'Systems Enablement & Change Management',
       title: 'Oracle Opera PMS Rollout & Tiered Job Aids',
       subtitle:
-        'Transitioning a 5-person core hospitality operations team onto Oracle Opera PMS with zero-fluff, shift-ready documentation.',
+        'Rolling out Oracle Opera PMS to a 5-person resort team with reference guides built for the front desk.',
       organizations: [
         {
           name: "Flanigan's Resort Inc.",
@@ -283,50 +283,50 @@ export const portfolioData: PortfolioData = {
       linkedArtifactLabel: 'Inspect Interactive Tiered PMS Job Aid',
       challenge: {
         summary:
-          'Adopting an enterprise Property Management System (Oracle Opera PMS) during active resort operations created immediate cognitive load risks for front-desk workflows.',
+          "We had to make the switch while the resort stayed open and busy. Learning Opera through shadowing alone typically took 1–3 weeks, and the front desk couldn't stop to dig through dense vendor manuals.",
         points: [
-          'Vendor reference manuals were too dense for real-time guest check-in, folio routing, and shift handoff moments.',
-          'A 5-person core team needed uniform execution across all shifts so errors in one shift did not cascade into audit discrepancies.',
-          'Infrequent edge cases (split folios, mid-stay room moves, authorization mismatches) required clear guardrails without cluttering daily quick-reference sheets.',
+          'Standard vendor documentation was too long and buried the exact steps staff needed during guest check-in and folio routing.',
+          'Everyone across shifts had to enter transactions the same way, because one small mistake earlier in the day could throw off evening balancing and audits.',
+          'Rare edge cases like split folios or mid-stay room moves needed clear rules without crowding the everyday reference sheets.',
         ],
       },
       approach: {
         summary:
-          'Structured the rollout around workflow frequency and operational risk, splitting training and reference materials into a two-tier job aid architecture.',
+          'I organized the rollout around how often a task actually happens and how much damage a mistake can cause, splitting our documentation into two tiers.',
         points: [
-          'Mapped the highest-frequency daily PMS transactions first and paired hands-on workflow walkthroughs with concise visual checklists.',
-          'Separated routine shift execution (Tier 1 Daily Quick-Start) from complex exception handling (Tier 2 Deep Reference) with explicit escalation triggers.',
-          'Embedded verification checkpoints at shift opening, guest departure, and end-of-shift balancing to reinforce habits during live operations.',
+          'I started with the highest-frequency desk tasks, pairing hands-on walkthroughs with short checklists staff could keep open right at the counter.',
+          'Routine daily workflows went into a Tier 1 Quick-Start sheet, while rare troubleshooting moved to a Tier 2 Deep Reference guide with clear rules on when to stop and escalate.',
+          'To make sure the habits stuck during real work, I built verification checks directly into shift opening, guest departure, and end-of-shift balancing.',
         ],
       },
       artifacts: {
         summary:
-          'Produced modular, desk-ready enablement assets tailored to live resort front-desk execution.',
+          'I put together desk-ready guides and practice scenarios tailored to how the resort actually ran.',
         deliverables: [
           {
             title: 'Tier 1 Daily Quick-Start Job Aids',
             detail:
-              'Single-page workflow cards covering shift opening, reservations, arrivals, folio settlement, and status verification.',
+              'One-page workflow cards covering shift opening, reservations, arrivals, folio settlement, and room status checks.',
           },
           {
             title: 'Tier 2 Deep Reference Playbook',
             detail:
-              'Step-by-step troubleshooting guides for split billing, room transfers, authorization discrepancies, and shift reconciliation.',
+              'Step-by-step exception guides for split billing, room transfers, authorization mismatches, and shift reconciliation.',
           },
           {
-            title: 'Rollout Readiness Checklists',
+            title: 'Rollout Practice Checklists',
             detail:
-              'Guided practice scenarios ensuring every member of the 5-person core team could execute core workflows independently.',
+              'Guided shift scenarios I used to confirm each team member could run core desk workflows on their own.',
           },
         ],
       },
       outcome: {
         summary:
-          'Equipped the 5-person core team to operate Oracle Opera PMS consistently across shifts with self-serve reference support.',
+          'Hands-on training was still necessary, but turning the system into a digestible desk guide got staff comfortable running everyday workflows within a week, outside of rare edge cases.',
         highlights: [
-          'Standardized daily reservation, check-in/out, and folio settlement execution across the 5-person core team.',
-          'Reduced dependence on ad-hoc verbal troubleshooting by giving staff an immediate Tier 1 lookup and a structured Tier 2 escalation path.',
-          'Established reusable documentation standards for ongoing operational updates and cross-shift alignment.',
+          'Rolling out Opera with consistent desk workflows prevented double bookings and manual data entry errors.',
+          'Clear everyday steps sped up booking, check-in, and check-out for the 5-person core team.',
+          'When an unusual billing or room issue came up, staff had a direct lookup and escalation path instead of guessing or asking around for a workaround.',
         ],
       },
     },
@@ -337,7 +337,7 @@ export const portfolioData: PortfolioData = {
       category: 'Onboarding Architecture & Cross-Training',
       title: '48–72 Hour New-Hire Onboarding SOP & Cross-Training',
       subtitle:
-        'Replacing unstructured shadowing with a repeatable 48–72 hour ramp roadmap across frontline hospitality teams and incoming property leadership.',
+        'Replacing informal shadowing with a repeatable three-day onboarding and cross-training plan for frontline teams and new property managers.',
       organizations: [
         {
           name: "Flanigan's Inn Inc.",
@@ -355,50 +355,50 @@ export const portfolioData: PortfolioData = {
       linkedArtifactLabel: 'Inspect Interactive 48–72 Hr Onboarding Roadmap',
       challenge: {
         summary:
-          'In fast-moving hospitality and property operations, informal "follow-someone-around" onboarding leads to inconsistent habits, shift bottlenecks, and slow time-to-independence.',
+          'When a property relies on informal shadowing, new hires pick up the habits of whoever happens to be working that shift, and important details slip through the cracks.',
         points: [
-          "Across a 20+ person staff environment at Flanigan's Inn Inc., new hires needed to reach reliable shift readiness within their first 48–72 hours.",
-          'At Equity LifeStyle Properties, operational continuity required both cross-training a 5-person team and structuring onboarding for a new property manager.',
-          'Without explicit milestone sign-offs, critical operational nuances were easily missed between different shift leads.',
+          "At Flanigan's Inn Inc., I needed a reliable way to get new hires across a 20+ person staff shift-ready within their first 48–72 hours.",
+          'Later, at Equity LifeStyle Properties, keeping operations steady meant cross-training a 5-person team while also building a structured handoff for an incoming property manager.',
+          'Without written sign-offs, different shift leads covered different parts of the job, leaving gaps that only showed up during busy periods.',
         ],
       },
       approach: {
         summary:
-          'Engineered a sequenced 3-stage (48–72 hour) onboarding and cross-training SOP built around progressive ownership: Observe → Co-Execute → Verify.',
+          'I built a three-day SOP around progressive ownership—Observe, Co-Execute, then Verify—so every new hire hit the same milestones.',
         points: [
-          'Day 1 (0–24 hrs) anchors operational context, safety/compliance basics, and structured shadowing of core daily workflows.',
-          'Day 2 (24–48 hrs) transitions the learner into co-execution—driving core tools and guest/resident interactions with real-time trainer coaching.',
-          'Day 3 (48–72 hrs) validates independent execution, introduces cross-training across adjacent duties, and adapts into a leadership handoff playbook for new property manager onboarding.',
+          'Day 1 (0–24 hours) focuses on property context, safety and compliance basics, and structured shadowing of core daily routines.',
+          "Day 2 (24–48 hours) puts the new hire in the driver's seat to run core tools and guest or resident interactions with live coaching.",
+          'Day 3 (48–72 hours) checks solo execution, starts cross-training on neighboring duties, and shifts into a leadership handoff track when onboarding a new property manager.',
         ],
       },
       artifacts: {
         summary:
-          'Created actionable checklists and cross-training frameworks adaptable from frontline associates to incoming property leadership.',
+          'I built printable checklists and cross-training guides that work for both frontline associates and incoming property leadership.',
         deliverables: [
           {
             title: '48–72 Hour New-Hire Onboarding SOP',
             detail:
-              'Sequenced Day 1, Day 2, and Day 3 milestone checklists with clear trainer demonstration and trainee verification criteria.',
+              'Day 1, Day 2, and Day 3 milestone checklists pairing trainer demonstrations with clear sign-off criteria.',
           },
           {
             title: 'Multi-Role Cross-Training Matrix',
             detail:
-              'Structured workflow guides enabling staff across 20+ team members and 5-person property teams to cover adjacent operational responsibilities.',
+              'Workflow guides that let staff step into neighboring roles smoothly across both larger hotel crews and small property teams.',
           },
           {
             title: 'New Property Manager Onboarding Guide',
             detail:
-              'Operational handoff roadmap covering recurring property workflows, vendor/team rhythms, and local SOP standards at Equity LifeStyle Properties.',
+              'A handoff roadmap documenting recurring property workflows, vendor and team rhythms, and local SOPs at Equity LifeStyle Properties.',
           },
         ],
       },
       outcome: {
         summary:
-          'Delivered a repeatable 48–72 hour ramp system proven across both a 20+ staff hospitality operation and a 5-person property management team.',
+          'Both operations moved from informal shadowing to a repeatable ramp that trainers and incoming team members could follow without guessing.',
         highlights: [
-          "Standardized new-hire readiness and cross-functional coverage across 20+ staff at Flanigan's Inn Inc.",
-          'Applied and refined the onboarding framework at Equity LifeStyle Properties across a 5-person team and new property manager onboarding.',
-          'Eliminated guesswork for trainers and incoming team members through transparent milestone sign-offs.',
+          'Trainers and new hires worked from the same written sign-offs, so nobody had to guess what had been covered before solo shifts began.',
+          "Multi-role cross-training across the 20+ person staff at Flanigan's Inn Inc. gave departments broader shift coverage.",
+          'At Equity LifeStyle Properties, the same framework supported cross-training for a 5-person team and gave the incoming property manager a documented transition.',
         ],
       },
     },
@@ -409,7 +409,7 @@ export const portfolioData: PortfolioData = {
       category: 'Remote Cohort Facilitation & Governance Curriculum',
       title: 'Scaling Remote Volunteer Moderator Cohorts & Safety Guides',
       subtitle:
-        'Facilitating cohorts of 8–12 remote moderators and authoring Broken Window Theory governance guides aligned with Discord Moderator Academy / Safety Library standards.',
+        'Moving remote volunteer moderation from one-off onboarding to small training cohorts backed by clear governance guides.',
       organizations: [
         {
           name: 'Riot Games / Discord Communities',
@@ -420,50 +420,50 @@ export const portfolioData: PortfolioData = {
       keyMetrics: ['Cohorts of 8–12', '20–30+ Active Roster', '100+ Total Onboarded'],
       challenge: {
         summary:
-          'High-volume gaming communities run 24/7 across time zones, making policy drift and inconsistent volunteer enforcement a constant threat to community health.',
+          'High-volume gaming communities run around the clock across time zones, so uneven volunteer judgment can quickly turn minor friction into wider chat problems.',
         points: [
-          'Onboarding volunteers one-by-one did not scale and produced uneven judgment when moderators faced nuanced, real-time chat situations.',
-          'Unchecked minor infractions rapidly normalized broader toxicity if moderators lacked a shared preventative framework.',
-          'Distributed volunteer teams needed concise, self-contained written curricula and calibration exercises accessible asynchronously across time zones.',
+          "Bringing volunteers on one at a time couldn't keep up with community activity and led to inconsistent calls during fast-moving chats.",
+          "When small rule-testing went ignored, broader toxicity spread quickly because moderators didn't share a clear preventative standard.",
+          'Volunteers worked across time zones, so they needed short, self-contained guides and practice exercises they could finish on their own before going live.',
         ],
       },
       approach: {
         summary:
-          'Shifted from ad-hoc recruiting to structured remote cohorts of 8–12 learners anchored in the Broken Window Theory framework and scenario calibration.',
+          'I replaced one-off training with remote cohorts of 8–12 learners anchored in the Broken Window Theory framework and live scenario practice.',
         points: [
-          'Grounded moderator decision-making in the Broken Window Theory framework: addressing visible, low-level boundary testing early and calmly to preserve clear community norms and prevent severe escalation.',
-          'Facilitated interactive cohorts of 8–12 trainees using real-world (sanitized) chat scenarios, escalation exercises, and shadow-moderation pairing.',
-          'Authored comprehensive written moderation guides structured for Discord Moderator Academy / Safety Library community-safety learning paths.',
+          'Our moderation standard centered on addressing small, visible rule-testing early and calmly so community norms held before behavior escalated.',
+          'Each cohort worked through sanitized real-world chat logs, escalation drills, and mentored shadow shifts so new volunteers practiced making consistent calls together.',
+          'I also wrote structured reference guides aligned with Discord Moderator Academy / Safety Library learning paths so volunteers had a dependable playbook across time zones.',
         ],
       },
       artifacts: {
         summary:
-          'Developed self-contained curriculum modules, calibration scenarios, and operational moderation handbooks.',
+          'I created cohort syllabi, practice scenario banks, and written handbooks tailored for distributed volunteer teams.',
         deliverables: [
           {
-            title: 'Cohort Facilitation Curriculum (8–12 Learners)',
+            title: 'Remote Cohort Curriculum (8–12 Learners)',
             detail:
-              'Structured syllabus combining asynchronous pre-reading, live scenario calibration workshops, and mentored shadow shifts.',
+              'A repeatable track combining self-paced pre-reading, live calibration workshops, and mentored shadow shifts.',
           },
           {
             title: 'Broken Window Theory Governance Guide',
             detail:
-              'Written instructional guide translating the Broken Window Theory framework into practical community norm-setting and de-escalation standards within Discord Moderator Academy / Safety Library initiatives.',
+              'A written handbook turning proactive norm-setting and calm de-escalation into everyday standards for Discord Moderator Academy / Safety Library initiatives.',
           },
           {
-            title: 'Escalation & Policy Calibration Bank',
+            title: 'Escalation & Calibration Scenario Bank',
             detail:
-              'Tiered case scenarios and response templates ensuring consistent moderation tone, documentation, and team handoffs.',
+              'Tiered chat examples and response templates to keep moderation tone, documentation, and shift handoffs consistent.',
           },
         ],
       },
       outcome: {
         summary:
-          'Scaled a resilient, policy-aligned volunteer moderation pipeline supporting high-activity Riot Games / Discord communities.',
+          'The cohort model gave these Riot Games and Discord communities a steady pipeline of trained moderators working from the same playbook.',
         highlights: [
-          'Recruited, trained, and onboarded 100+ total remote volunteer moderators through repeatable cohorts of 8–12.',
-          'Sustained an aligned active roster of 20–30+ moderators executing consistent enforcement and de-escalation across time zones.',
-          'Codified durable community governance documentation applying the Broken Window Theory framework for ongoing moderator education.',
+          'I recruited, trained, and onboarded 100+ remote volunteer moderators across repeatable cohorts.',
+          'The program sustained an active roster of 20–30+ volunteers applying consistent enforcement and de-escalation across time zones.',
+          'Volunteer leads walked away with reusable governance guides they could keep using for future moderator classes.',
         ],
       },
     },
@@ -472,18 +472,18 @@ export const portfolioData: PortfolioData = {
   sampleArtifacts: {
     sectionHeading: 'Interactive Sample Artifacts',
     sectionSubheading:
-      'Inspect how I structure operational documentation in the wild. Toggle tiers or onboarding days directly in-browser, or click "Print / Save as PDF" to generate a clean, print-formatted SOP packet.',
+      'Take a closer look at how I put operational documentation together. You can toggle between tiers or onboarding days right here, or hit "Print / Save as PDF" for a clean clipboard copy.',
     sanitizationNotice:
-      '100% Sanitized Illustrative Workflows — All proprietary system codes, internal account details, and property-specific identifiers have been replaced with generic instructional examples.',
+      'Sanitized Examples Only — All proprietary system codes, internal account details, and property-specific names have been replaced with generic instructional placeholders.',
 
     pmsJobAid: {
       id: 'pms-job-aid',
       docCode: 'SOP-PMS-101 · ILLUSTRATIVE',
       title: 'Tiered PMS Quick-Start & Exception Job Aid',
       subtitle:
-        'Illustrative two-tier front-desk enablement model inspired by the Oracle Opera PMS rollout for a 5-person core team.',
+        'A sample two-tier front-desk job aid modeled on the daily workflows and exception handling from my resort PMS rollout.',
       contextNote:
-        'Design intent: Keep 90% of daily shift actions on a single scannable Tier 1 surface while giving staff an unambiguous Tier 2 playbook for non-routine billing and room exceptions.',
+        'Design intent: Keep routine daily actions on one quick-scan Tier 1 sheet, and put unusual billing snags and room changes into a separate Tier 2 playbook.',
       tiers: [
         {
           id: 'tier-1',
@@ -585,9 +585,9 @@ export const portfolioData: PortfolioData = {
       docCode: 'SOP-ONB-4872 · ILLUSTRATIVE',
       title: '48–72 Hour New-Hire Onboarding & Cross-Training Roadmap',
       subtitle:
-        'Illustrative three-day progressive ramp checklist (Observe → Co-Execute → Verify) interactive in-browser and printable for shift clipboard sign-off.',
+        'A sample three-day ramp checklist you can click through in-browser or print for shift sign-offs.',
       contextNote:
-        'Design intent: Give both the trainer and incoming team member (frontline staff or incoming property lead) a transparent milestone map across the critical first 72 hours.',
+        'Design intent: Give both the trainer and the incoming hire—whether frontline staff or a new property manager—a clear map of the first three days so nothing depends on memory.',
       days: [
         {
           id: 'day-1',
@@ -716,35 +716,35 @@ export const portfolioData: PortfolioData = {
   philosophy: {
     heading: '"How I Train" — Facilitation & Enablement Philosophy',
     subheading:
-      'Four practical principles built from rolling out operational software, ramping frontline teams in 48–72 hours, and coaching remote cohorts.',
+      "Four habits I come back to whenever I'm building training or fixing a messy workflow.",
     pillars: [
       {
         number: '01',
         title: 'Design for the Live Shift, Not the Classroom',
-        principle: 'Tiered Information Architecture',
+        principle: 'Tiered Reference Over Long Manuals',
         practice:
-          'Learners under real-time guest or community pressure cannot parse 40-page manuals. Separating Tier 1 daily quick-starts from Tier 2 exception playbooks keeps cognitive load low when seconds count.',
+          'Nobody with a line forming in front of them has time to flip through a 40-page binder. I keep everyday steps on one scannable page and separate out rare edge cases so people can find the right answer mid-task without losing their place.',
       },
       {
         number: '02',
-        title: 'Progressive Ownership in 48–72 Hours',
+        title: 'Move Quickly From Watching to Doing',
         principle: 'Observe → Co-Execute → Verify',
         practice:
-          'Passive shadowing breeds false confidence. Sequencing the first 72 hours around explicit demonstration, coached execution, and verified solo milestones turns onboarding into a predictable system.',
+          'Standing behind someone for three days creates a false sense of confidence. I build onboarding around real checkpoints—watching once, taking the controls with live coaching, and confirming solo readiness before anyone signs off.',
       },
       {
         number: '03',
-        title: 'Calibrate Judgment in Small Cohorts',
-        principle: 'Cohorts of 8–12 & Shared Mental Models',
+        title: 'Practice Gray Areas Together',
+        principle: 'Small-Group Scenario Calibration',
         practice:
-          'Rules alone never cover every edge case. Facilitating cohorts of 8–12 with shared frameworks—such as the Broken Window Theory framework—aligns how distributed people interpret gray-area scenarios.',
+          "Written rules never cover every unusual interaction. Walking a small group through realistic edge cases with a shared framework gets everyone reading ambiguous situations the same way before they're on their own.",
       },
       {
         number: '04',
-        title: 'Eliminate Single Points of Failure',
-        principle: 'Cross-Training & Role Continuity',
+        title: 'Remove Single Points of Failure',
+        principle: 'Cross-Training & Clean Handoffs',
         practice:
-          'Sustainable operations depend on multi-role fluency. Cross-training frontline staff and documenting manager onboarding handoffs ensure teams stay resilient across shift changes and leadership transitions.',
+          "An operation shouldn't stall just because one person takes a day off or changes roles. I cross-train adjacent duties and document manager routines so shifts stay steady through turnover and schedule changes.",
       },
     ],
   },
@@ -806,8 +806,8 @@ export const portfolioData: PortfolioData = {
       focusTag: 'Property Operations & Leadership Onboarding',
       teamScope: '5-person team & new property manager onboarding',
       highlights: [
-        'Structured and supported 48–72 hour onboarding and operational cross-training workflows across a 5-person property team.',
-        'Facilitated new property manager onboarding, documenting recurring operational rhythms and local SOP continuity.',
+        'Built cross-training workflows so members of the property team could step into neighboring daily duties without disrupting operations.',
+        'Put together a structured onboarding handoff for an incoming property manager covering day-to-day property routines, vendor schedules, and local SOPs.',
       ],
     },
     {
@@ -816,8 +816,8 @@ export const portfolioData: PortfolioData = {
       focusTag: 'Systems Enablement & Tiered Documentation',
       teamScope: '5-person core team · Oracle Opera PMS',
       highlights: [
-        'Led operational enablement for the Oracle Opera PMS rollout across a 5-person core team during active resort operations.',
-        'Authored Tier 1 daily quick-start job aids and Tier 2 deep-reference exception guides to standardize reservations, folios, and shift handoffs.',
+        'Led front-desk training through the Oracle Opera PMS transition without pausing daily resort operations.',
+        'Wrote tiered desk guides separating everyday reservation and folio steps from rare billing exceptions and shift-closing issues.',
       ],
     },
     {
@@ -826,8 +826,8 @@ export const portfolioData: PortfolioData = {
       focusTag: 'Onboarding SOPs & Multi-Role Cross-Training',
       teamScope: '20+ hospitality operations staff',
       highlights: [
-        'Built and executed a structured 48–72 hour new-hire onboarding SOP to accelerate shift readiness across 20+ hospitality staff.',
-        'Led multi-role cross-training initiatives to strengthen shift coverage, service consistency, and operational resilience.',
+        'Built a 48–72 hour onboarding SOP with written sign-offs so new hires moved cleanly from shadowing into solo shifts.',
+        'Ran multi-role cross-training across hotel departments to keep shift coverage steady and service standards consistent.',
       ],
     },
     {
@@ -836,8 +836,8 @@ export const portfolioData: PortfolioData = {
       focusTag: 'Remote Cohort Facilitation & Governance Guides',
       teamScope: 'Cohorts of 8–12 · 20–30+ active · 100+ total moderators',
       highlights: [
-        'Scaled remote volunteer moderator onboarding in structured cohorts of 8–12, training 100+ total moderators while maintaining a 20–30+ active roster.',
-        'Authored Discord Moderator Academy / Safety Library community governance guides applying the Broken Window Theory framework to proactive moderation.',
+        'Moved volunteer recruiting from one-off onboarding into small remote cohorts built around scenario practice and mentored shadow shifts.',
+        'Wrote moderation guides for Discord Moderator Academy / Safety Library initiatives rooted in the Broken Window Theory framework.',
       ],
     },
   ],

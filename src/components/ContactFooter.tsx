@@ -18,10 +18,10 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ profile }) => {
                 Get in Touch
               </span>
               <h2 className="mt-2 font-display text-2xl font-bold text-[#0f172a] sm:text-3xl">
-                Ready to build structured onboarding &amp; operational enablement.
+                Let&apos;s talk about onboarding, enablement, or operations training.
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Available for Learning &amp; Development, Enablement, Customer/Operations Training, and Change Readiness opportunities across Remote US teams and St. George, UT.
+                I&apos;m open to remote roles across the US—and local opportunities around St. George, UT—in Learning &amp; Development, operational enablement, customer or staff training, and change readiness.
               </p>
               <div className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-slate-600 sm:text-sm">
                 <MapPin className="h-4 w-4 text-[#1d4ed8]" aria-hidden="true" />
