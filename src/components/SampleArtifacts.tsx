@@ -19,7 +19,14 @@ interface SampleArtifactsProps {
   sampleArtifacts: PortfolioData['sampleArtifacts'];
   authorName: string;
   focusedArtifact?: ArtifactId | null;
+  focusRequestSeq?: number;
 }
+
+const ARTIFACT_IDS: ArtifactId[] = [
+  'pms-job-aid',
+  'onboarding-roadmap',
+  'moderation-calibration',
+];
 
 type PmsViewMode = 'tier-1' | 'tier-2' | 'both';
 type OnboardingDayTab = 'day-1' | 'day-2' | 'day-3';
@@ -29,7 +36,13 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
   sampleArtifacts,
   authorName,
   focusedArtifact,
+  focusRequestSeq = 0,
 }) => {
+  const [openArtifacts, setOpenArtifacts] = useState<Record<ArtifactId, boolean>>({
+    'pms-job-aid': true,
+    'onboarding-roadmap': false,
+    'moderation-calibration': false,
+  });
   const [pmsView, setPmsView] = useState<PmsViewMode>('tier-1');
   const [activeDay, setActiveDay] = useState<OnboardingDayTab>('day-1');
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({
@@ -42,6 +55,42 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
   });
 
   const printTimeoutRef = useRef<number | null>(null);
+
+  // Auto-expand targeted artifact whenever a Case Study deep-link is clicked
+  useEffect(() => {
+    if (!focusedArtifact) return;
+    setOpenArtifacts((prev) =>
+      prev[focusedArtifact] ? prev : { ...prev, [focusedArtifact]: true }
+    );
+  }, [focusedArtifact, focusRequestSeq]);
+
+  // Also auto-expand if the user navigates directly to an artifact hash URL
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace('#', '') as ArtifactId;
+      if (ARTIFACT_IDS.includes(hash)) {
+        setOpenArtifacts((prev) => (prev[hash] ? prev : { ...prev, [hash]: true }));
+      }
+    };
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const toggleArtifact = (id: ArtifactId) => {
+    setOpenArtifacts((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const allExpanded = ARTIFACT_IDS.every((id) => openArtifacts[id]);
+
+  const toggleAllArtifacts = () => {
+    const nextState = !allExpanded;
+    setOpenArtifacts({
+      'pms-job-aid': nextState,
+      'onboarding-roadmap': nextState,
+      'moderation-calibration': nextState,
+    });
+  };
 
   useEffect(() => {
     const cleanupPrintTarget = () => {
@@ -132,14 +181,29 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
             {sampleArtifacts.sectionSubheading}
           </p>
 
-          {/* Sanitization Callout */}
-          <div className="mt-5 flex items-start gap-3 rounded-xl border border-blue-200 bg-[#eff6ff] px-4 py-3 text-xs text-[#1e293b] sm:items-center sm:text-sm">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1d4ed8] sm:mt-0" aria-hidden="true" />
-            <p className="font-medium">{sampleArtifacts.sanitizationNotice}</p>
+          {/* Sanitization Callout + Expand/Collapse All Control */}
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-[#eff6ff] px-4 py-3 text-xs text-[#1e293b] sm:items-center sm:text-sm">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#1d4ed8] sm:mt-0" aria-hidden="true" />
+              <p className="font-medium">{sampleArtifacts.sanitizationNotice}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleAllArtifacts}
+              className="print-hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#1e293b] shadow-sm transition-colors hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8]"
+            >
+              <span>{allExpanded ? 'Collapse All Samples' : 'Expand All Samples'}</span>
+              {allExpanded ? (
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
 
-        <div className="artifact-print-list mt-10 space-y-12">
+        <div className="artifact-print-list mt-8 space-y-5">
           {/* =====================================================================
               ARTIFACT 1: TIERED PMS QUICK-START & DEEP REFERENCE JOB AID
              ===================================================================== */}
@@ -149,98 +213,129 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
             className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
               focusedArtifact === 'pms-job-aid'
                 ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
-                : 'border-slate-200'
+                : openArtifacts['pms-job-aid']
+                  ? 'border-[#1d4ed8]/40'
+                  : 'border-slate-200 hover:border-slate-300'
             }`}
           >
-            {/* Artifact Top Toolbar */}
-            <div className="border-b border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
-                      {pmsJobAid.docCode}
-                    </span>
-                    <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
-                      Author: {authorName}
-                    </span>
-                    <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
-                      100% Sanitized Sample
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-[#0f172a] sm:text-2xl">
-                    {pmsJobAid.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                    {pmsJobAid.subtitle}
+            {/* Clickable Banner Header */}
+            <button
+              type="button"
+              onClick={() => toggleArtifact('pms-job-aid')}
+              aria-expanded={openArtifacts['pms-job-aid']}
+              aria-controls="pms-job-aid-panel"
+              className="flex w-full flex-col gap-4 bg-white p-5 text-left transition-colors hover:bg-slate-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d4ed8] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    {pmsJobAid.docCode}
+                  </span>
+                  <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                    2 Tiers · 6 Workflows
+                  </span>
+                  <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
+                    Case Study 01
+                  </span>
+                  <span className="hidden rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 print:inline-block">
+                    Author: {authorName}
+                  </span>
+                </div>
+                <h3 className="mt-2.5 font-display text-lg font-bold text-[#0f172a] sm:text-xl">
+                  {pmsJobAid.title}
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs text-slate-600 sm:text-sm">
+                  {pmsJobAid.subtitle}
+                </p>
+              </div>
+
+              <span
+                className={`print-hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  openArtifacts['pms-job-aid']
+                    ? 'border-blue-200 bg-[#eff6ff] text-[#1d4ed8]'
+                    : 'border-slate-200 bg-slate-50 text-[#1e293b]'
+                }`}
+              >
+                <span>{openArtifacts['pms-job-aid'] ? 'Hide Sample' : 'Inspect Sample'}</span>
+                {openArtifacts['pms-job-aid'] ? (
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
+            </button>
+
+            {/* Expandable Interactive Panel (screen only) */}
+            {openArtifacts['pms-job-aid'] && (
+              <div id="pms-job-aid-panel" className="print-hidden border-t border-slate-200">
+                <div className="border-b border-slate-200 bg-white px-5 py-5 sm:px-8 sm:py-6">
+                  <p className="rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+                    {pmsJobAid.contextNote}
                   </p>
+
+                  {/* Tier Toggle Controls + Print Button */}
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div
+                      role="group"
+                      aria-label="Select PMS Job Aid Tier"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={pmsView === 'tier-1'}
+                        onClick={() => setPmsView('tier-1')}
+                        className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                          pmsView === 'tier-1'
+                            ? 'bg-[#1d4ed8] text-white shadow-sm'
+                            : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                        }`}
+                      >
+                        Tier 1 · Daily Quick-Start
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={pmsView === 'tier-2'}
+                        onClick={() => setPmsView('tier-2')}
+                        className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                          pmsView === 'tier-2'
+                            ? 'bg-[#0f172a] text-white shadow-sm'
+                            : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                        }`}
+                      >
+                        Tier 2 · Deep Reference
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={pmsView === 'both'}
+                        onClick={() => setPmsView('both')}
+                        className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                          pmsView === 'both'
+                            ? 'bg-slate-800 text-white shadow-sm'
+                            : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0f172a]'
+                        }`}
+                      >
+                        <Columns className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Compare Both Tiers</span>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintArtifact('pms-job-aid')}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
+                    >
+                      <Printer className="h-4 w-4" aria-hidden="true" />
+                      <span>Print / Save as PDF</span>
+                    </button>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handlePrintArtifact('pms-job-aid')}
-                  className="print-hidden inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
-                >
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>Print / Save as PDF</span>
-                </button>
-              </div>
-
-              <p className="mt-4 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
-                {pmsJobAid.contextNote}
-              </p>
-
-              {/* Tier Toggle Controls (screen only) */}
-              <div
-                role="group"
-                aria-label="Select PMS Job Aid Tier"
-                className="print-hidden mt-5 flex flex-wrap items-center gap-2"
-              >
-                <button
-                  type="button"
-                  aria-pressed={pmsView === 'tier-1'}
-                  onClick={() => setPmsView('tier-1')}
-                  className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    pmsView === 'tier-1'
-                      ? 'bg-[#1d4ed8] text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                {/* Screen Interactive Tier View */}
+                <div
+                  className={`grid gap-6 p-5 sm:p-8 ${
+                    pmsView === 'both' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'
                   }`}
                 >
-                  Tier 1 · Daily Quick-Start
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={pmsView === 'tier-2'}
-                  onClick={() => setPmsView('tier-2')}
-                  className={`rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    pmsView === 'tier-2'
-                      ? 'bg-[#0f172a] text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
-                  }`}
-                >
-                  Tier 2 · Deep Reference
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={pmsView === 'both'}
-                  onClick={() => setPmsView('both')}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    pmsView === 'both'
-                      ? 'bg-slate-800 text-white shadow-sm'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0f172a]'
-                  }`}
-                >
-                  <Columns className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Compare Both Tiers</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Screen Interactive Tier View */}
-            <div
-              className={`print-hidden grid gap-6 p-6 sm:p-8 ${
-                pmsView === 'both' ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'
-              }`}
-            >
               {visiblePmsTiers.map((tier) => (
                 <div
                   key={tier.id}
@@ -332,7 +427,9 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                   </div>
                 </div>
               ))}
-            </div>
+                </div>
+              </div>
+            )}
 
             {/* Print-Complete Both-Tiers Sheet (only visible when printing) */}
             <div className="print-only-block hidden p-6">
@@ -385,114 +482,146 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
             className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
               focusedArtifact === 'onboarding-roadmap'
                 ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
-                : 'border-slate-200'
+                : openArtifacts['onboarding-roadmap']
+                  ? 'border-[#1d4ed8]/40'
+                  : 'border-slate-200 hover:border-slate-300'
             }`}
           >
-            {/* Artifact Header */}
-            <div className="border-b border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
-                      {onboardingRoadmap.docCode}
-                    </span>
-                    <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
-                      Author: {authorName}
-                    </span>
-                    <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
-                      100% Sanitized Sample
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-[#0f172a] sm:text-2xl">
-                    {onboardingRoadmap.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                    {onboardingRoadmap.subtitle}
-                  </p>
+            {/* Clickable Banner Header */}
+            <button
+              type="button"
+              onClick={() => toggleArtifact('onboarding-roadmap')}
+              aria-expanded={openArtifacts['onboarding-roadmap']}
+              aria-controls="onboarding-roadmap-panel"
+              className="flex w-full flex-col gap-4 bg-white p-5 text-left transition-colors hover:bg-slate-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d4ed8] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    {onboardingRoadmap.docCode}
+                  </span>
+                  <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                    3 Days · {totalOnboardingItems} Checkpoints
+                  </span>
+                  <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
+                    Case Study 02
+                  </span>
+                  <span className="hidden rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 print:inline-block">
+                    Author: {authorName}
+                  </span>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => handlePrintArtifact('onboarding-roadmap')}
-                  className="print-hidden inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
-                >
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>Print / Save as PDF</span>
-                </button>
+                <h3 className="mt-2.5 font-display text-lg font-bold text-[#0f172a] sm:text-xl">
+                  {onboardingRoadmap.title}
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs text-slate-600 sm:text-sm">
+                  {onboardingRoadmap.subtitle}
+                </p>
               </div>
 
-              <p className="mt-4 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
-                {onboardingRoadmap.contextNote}
-              </p>
+              <span
+                className={`print-hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  openArtifacts['onboarding-roadmap']
+                    ? 'border-blue-200 bg-[#eff6ff] text-[#1d4ed8]'
+                    : 'border-slate-200 bg-slate-50 text-[#1e293b]'
+                }`}
+              >
+                <span>
+                  {openArtifacts['onboarding-roadmap'] ? 'Hide Sample' : 'Inspect Sample'}
+                </span>
+                {openArtifacts['onboarding-roadmap'] ? (
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
+            </button>
 
-              {/* Interactive Progress Bar & Day Tabs (screen only) */}
-              <div className="print-hidden mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div
-                  role="group"
-                  aria-label="Onboarding Roadmap Days"
-                  className="flex flex-wrap items-center gap-2"
-                >
-                  {onboardingRoadmap.days.map((day) => {
-                    const dayDoneCount = day.items.filter((i) => checkedIds[i.id]).length;
-                    const isSelected = activeDay === day.id;
-                    return (
-                      <button
-                        key={day.id}
-                        type="button"
-                        aria-pressed={isSelected}
-                        onClick={() => setActiveDay(day.id)}
-                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                          isSelected
-                            ? 'bg-[#1d4ed8] text-white shadow-sm'
-                            : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
-                        }`}
-                      >
-                        <span>
-                          {day.dayLabel} ({day.windowLabel})
-                        </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${
-                            isSelected
-                              ? 'bg-white/20 text-white'
-                              : 'bg-slate-200/80 text-slate-700'
-                          }`}
-                        >
-                          {dayDoneCount}/{day.items.length}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Live Completion Counter */}
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-200">
-                      <div
-                        className="h-full bg-[#1d4ed8] transition-all duration-200"
-                        style={{ width: `${progressPercent}%` }}
-                      />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-[#1e293b]">
-                      {completedOnboardingItems}/{totalOnboardingItems} verified
-                    </span>
-                  </div>
-                  {completedOnboardingItems > 0 && (
+            {/* Expandable Interactive Panel (screen only) */}
+            {openArtifacts['onboarding-roadmap'] && (
+              <div id="onboarding-roadmap-panel" className="print-hidden border-t border-slate-200">
+                <div className="border-b border-slate-200 bg-white px-5 py-5 sm:px-8 sm:py-6">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="flex-1 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+                      {onboardingRoadmap.contextNote}
+                    </p>
                     <button
                       type="button"
-                      onClick={resetChecklist}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#1d4ed8]"
+                      onClick={() => handlePrintArtifact('onboarding-roadmap')}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
                     >
-                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                      <span>Reset</span>
+                      <Printer className="h-4 w-4" aria-hidden="true" />
+                      <span>Print / Save as PDF</span>
                     </button>
-                  )}
-                </div>
-              </div>
-            </div>
+                  </div>
 
-            {/* Active Day Checklist Panel (screen interactive view) */}
-            <div className="print-hidden p-6 sm:p-8">
+                  {/* Interactive Progress Bar & Day Tabs */}
+                  <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div
+                      role="group"
+                      aria-label="Onboarding Roadmap Days"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      {onboardingRoadmap.days.map((day) => {
+                        const dayDoneCount = day.items.filter((i) => checkedIds[i.id]).length;
+                        const isSelected = activeDay === day.id;
+                        return (
+                          <button
+                            key={day.id}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => setActiveDay(day.id)}
+                            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                              isSelected
+                                ? 'bg-[#1d4ed8] text-white shadow-sm'
+                                : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                            }`}
+                          >
+                            <span>
+                              {day.dayLabel} ({day.windowLabel})
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${
+                                isSelected
+                                  ? 'bg-white/20 text-white'
+                                  : 'bg-slate-200/80 text-slate-700'
+                              }`}
+                            >
+                              {dayDoneCount}/{day.items.length}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Live Completion Counter */}
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2">
+                        <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-200">
+                          <div
+                            className="h-full bg-[#1d4ed8] transition-all duration-200"
+                            style={{ width: `${progressPercent}%` }}
+                          />
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-[#1e293b]">
+                          {completedOnboardingItems}/{totalOnboardingItems} verified
+                        </span>
+                      </div>
+                      {completedOnboardingItems > 0 && (
+                        <button
+                          type="button"
+                          onClick={resetChecklist}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#1d4ed8]"
+                        >
+                          <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                          <span>Reset</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Active Day Checklist Panel */}
+                <div className="p-5 sm:p-8">
               <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-4">
                   <div>
@@ -569,7 +698,9 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                   {selectedDayPlan.milestoneSignOff}
                 </div>
               </div>
-            </div>
+                </div>
+              </div>
+            )}
 
             {/* Print-Complete 3-Day Onboarding Packet (visible when printing) */}
             <div className="print-only-block hidden p-6">
@@ -649,83 +780,119 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
             className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
               focusedArtifact === 'moderation-calibration'
                 ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
-                : 'border-slate-200'
+                : openArtifacts['moderation-calibration']
+                  ? 'border-[#1d4ed8]/40'
+                  : 'border-slate-200 hover:border-slate-300'
             }`}
           >
-            {/* Artifact Header */}
-            <div className="border-b border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
-                      {moderationCalibration.docCode}
-                    </span>
-                    <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
-                      Author: {authorName}
-                    </span>
-                    <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
-                      100% Sanitized Sample
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-bold text-[#0f172a] sm:text-2xl">
-                    {moderationCalibration.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                    {moderationCalibration.subtitle}
+            {/* Clickable Banner Header */}
+            <button
+              type="button"
+              onClick={() => toggleArtifact('moderation-calibration')}
+              aria-expanded={openArtifacts['moderation-calibration']}
+              aria-controls="moderation-calibration-panel"
+              className="flex w-full flex-col gap-4 bg-white p-5 text-left transition-colors hover:bg-slate-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1d4ed8] sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    {moderationCalibration.docCode}
+                  </span>
+                  <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                    2 Tracks · {moderationCalibration.scenarios.length} Scenarios
+                  </span>
+                  <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
+                    Case Study 03
+                  </span>
+                  <span className="hidden rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 print:inline-block">
+                    Author: {authorName}
+                  </span>
+                </div>
+                <h3 className="mt-2.5 font-display text-lg font-bold text-[#0f172a] sm:text-xl">
+                  {moderationCalibration.title}
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs text-slate-600 sm:text-sm">
+                  {moderationCalibration.subtitle}
+                </p>
+              </div>
+
+              <span
+                className={`print-hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                  openArtifacts['moderation-calibration']
+                    ? 'border-blue-200 bg-[#eff6ff] text-[#1d4ed8]'
+                    : 'border-slate-200 bg-slate-50 text-[#1e293b]'
+                }`}
+              >
+                <span>
+                  {openArtifacts['moderation-calibration'] ? 'Hide Sample' : 'Inspect Sample'}
+                </span>
+                {openArtifacts['moderation-calibration'] ? (
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
+              </span>
+            </button>
+
+            {/* Expandable Interactive Panel (screen only) */}
+            {openArtifacts['moderation-calibration'] && (
+              <div
+                id="moderation-calibration-panel"
+                className="print-hidden border-t border-slate-200"
+              >
+                <div className="border-b border-slate-200 bg-white px-5 py-5 sm:px-8 sm:py-6">
+                  <p className="rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+                    {moderationCalibration.contextNote}
                   </p>
+
+                  {/* View Tabs + Print Button */}
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div
+                      role="group"
+                      aria-label="Select Governance Guide View"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={modTab === 'framework'}
+                        onClick={() => setModTab('framework')}
+                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                          modTab === 'framework'
+                            ? 'bg-[#1d4ed8] text-white shadow-sm'
+                            : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                        }`}
+                      >
+                        <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Good-Faith vs. Bad-Faith Matrix</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={modTab === 'scenarios'}
+                        onClick={() => setModTab('scenarios')}
+                        className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                          modTab === 'scenarios'
+                            ? 'bg-[#0f172a] text-white shadow-sm'
+                            : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                        }`}
+                      >
+                        <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Calibration Scenarios ({moderationCalibration.scenarios.length})</span>
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handlePrintArtifact('moderation-calibration')}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
+                    >
+                      <Printer className="h-4 w-4" aria-hidden="true" />
+                      <span>Print / Save as PDF</span>
+                    </button>
+                  </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handlePrintArtifact('moderation-calibration')}
-                  className="print-hidden inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
-                >
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>Print / Save as PDF</span>
-                </button>
-              </div>
-
-              <p className="mt-4 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
-                {moderationCalibration.contextNote}
-              </p>
-
-              {/* View Tabs (screen only) */}
-              <div
-                role="group"
-                aria-label="Select Governance Guide View"
-                className="print-hidden mt-5 flex flex-wrap items-center gap-2"
-              >
-                <button
-                  type="button"
-                  aria-pressed={modTab === 'framework'}
-                  onClick={() => setModTab('framework')}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    modTab === 'framework'
-                      ? 'bg-[#1d4ed8] text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
-                  }`}
-                >
-                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Good-Faith vs. Bad-Faith Matrix</span>
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={modTab === 'scenarios'}
-                  onClick={() => setModTab('scenarios')}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    modTab === 'scenarios'
-                      ? 'bg-[#0f172a] text-white shadow-sm'
-                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
-                  }`}
-                >
-                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Calibration Scenarios ({moderationCalibration.scenarios.length})</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Screen Interactive Content */}
-            <div className="print-hidden p-6 sm:p-8">
+                {/* Screen Interactive Content */}
+                <div className="p-5 sm:p-8">
               {modTab === 'framework' ? (
                 <div className="space-y-6">
                   {/* Side-by-Side Triage Tracks */}
@@ -962,7 +1129,9 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                 />
                 <span>{moderationCalibration.governanceNote}</span>
               </div>
-            </div>
+                </div>
+              </div>
+            )}
 
             {/* Print-Complete Governance & Calibration Packet (visible when printing) */}
             <div className="print-only-block hidden p-6">

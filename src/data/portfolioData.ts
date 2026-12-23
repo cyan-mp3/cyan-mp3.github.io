@@ -523,7 +523,7 @@ export const portfolioData: PortfolioData = {
   sampleArtifacts: {
     sectionHeading: 'Interactive Sample Artifacts',
     sectionSubheading:
-      'Take a closer look at how I put operational documentation together. You can toggle between tiers, onboarding days, and calibration scenarios right here, or hit "Print / Save as PDF" for a clean copy.',
+      'Take a closer look at how I put operational documentation together. Open any sample banner below to inspect the live reference, or hit "Print / Save as PDF" for a clean copy.',
     sanitizationNotice:
       'Sanitized Examples Only — All proprietary system codes, internal account details, and property-specific names have been replaced with generic instructional placeholders.',
 

@@ -10,7 +10,10 @@ import { ExperienceAndCredentials } from './components/ExperienceAndCredentials'
 import { ContactFooter } from './components/ContactFooter';
 
 export const App: React.FC = () => {
-  const [focusedArtifact, setFocusedArtifact] = useState<ArtifactId | null>(null);
+  const [focusedArtifact, setFocusedArtifact] = useState<{
+    id: ArtifactId;
+    seq: number;
+  } | null>(null);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f8fafc] text-[#0f172a]">
@@ -38,13 +41,19 @@ export const App: React.FC = () => {
 
         <CaseStudies
           caseStudies={portfolioData.caseStudies}
-          onSelectArtifact={(artifactId) => setFocusedArtifact(artifactId)}
+          onSelectArtifact={(artifactId) =>
+            setFocusedArtifact((prev) => ({
+              id: artifactId,
+              seq: (prev?.seq ?? 0) + 1,
+            }))
+          }
         />
 
         <SampleArtifacts
           sampleArtifacts={portfolioData.sampleArtifacts}
           authorName={portfolioData.profile.fullName}
-          focusedArtifact={focusedArtifact}
+          focusedArtifact={focusedArtifact?.id ?? null}
+          focusRequestSeq={focusedArtifact?.seq ?? 0}
         />
 
         <PhilosophyAndSkills
