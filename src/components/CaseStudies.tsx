@@ -8,11 +8,11 @@ import {
   FileText,
   LayoutGrid,
 } from 'lucide-react';
-import { CaseStudy } from '../data/portfolioData';
+import { ArtifactId, CaseStudy } from '../data/portfolioData';
 
 interface CaseStudiesProps {
   caseStudies: CaseStudy[];
-  onSelectArtifact?: (artifactId: 'pms-job-aid' | 'onboarding-roadmap') => void;
+  onSelectArtifact?: (artifactId: ArtifactId) => void;
 }
 
 type StageKey = 'all' | 'challenge' | 'approach' | 'artifacts' | 'outcome';

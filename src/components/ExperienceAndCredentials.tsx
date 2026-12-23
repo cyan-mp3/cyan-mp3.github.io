@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Briefcase, ExternalLink, GraduationCap } from 'lucide-react';
+import { Award, Briefcase, ExternalLink, GraduationCap, Users } from 'lucide-react';
 import { PortfolioData } from '../data/portfolioData';
 import { CopyEmailButton } from './CopyEmailButton';
 
@@ -78,6 +78,35 @@ export const ExperienceAndCredentials: React.FC<ExperienceAndCredentialsProps> =
                         </li>
                       ))}
                     </ul>
+
+                    {entry.communityLeadership && (
+                      <div className="mt-4 rounded-xl border border-slate-200/90 bg-[#f8fafc] p-3.5 sm:p-4">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1d4ed8]">
+                            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                            {entry.communityLeadership.label}
+                          </span>
+                          <span className="text-slate-300" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="text-xs font-semibold text-[#0f172a]">
+                            {entry.communityLeadership.role}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs font-semibold text-[#0f172a] sm:text-sm">
+                          {entry.communityLeadership.organization}
+                          {entry.communityLeadership.formerName && (
+                            <span className="font-normal text-slate-500">
+                              {' '}
+                              ({entry.communityLeadership.formerName})
+                            </span>
+                          )}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                          {entry.communityLeadership.summary}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}

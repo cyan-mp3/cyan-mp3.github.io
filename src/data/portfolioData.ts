@@ -31,6 +31,8 @@ export interface CaseStudyOrganization {
   scope: string;
 }
 
+export type ArtifactId = 'pms-job-aid' | 'onboarding-roadmap' | 'moderation-calibration';
+
 export interface CaseStudy {
   id: string;
   numberLabel: string;
@@ -40,7 +42,7 @@ export interface CaseStudy {
   subtitle: string;
   organizations: CaseStudyOrganization[];
   keyMetrics: string[];
-  linkedArtifactId?: 'pms-job-aid' | 'onboarding-roadmap';
+  linkedArtifactId?: ArtifactId;
   linkedArtifactLabel?: string;
   challenge: {
     summary: string;
@@ -100,6 +102,29 @@ export interface OnboardingDayPlan {
   milestoneSignOff: string;
 }
 
+export interface GovernanceTrack {
+  id: 'good-faith' | 'bad-faith';
+  badge: string;
+  title: string;
+  primaryGoal: string;
+  signals: string[];
+  protocolSteps: string[];
+  readinessCheck: string;
+}
+
+export interface CalibrationScenario {
+  code: string;
+  title: string;
+  situation: string;
+  classification:
+    | 'Good-Faith · Coach & Redirect'
+    | 'Bad-Faith · Remove & Escalate'
+    | 'De-escalation · Calm Reset';
+  classificationTone: 'good-faith' | 'bad-faith' | 'de-escalation';
+  recommendedAction: string[];
+  toneAndNormNote: string;
+}
+
 export interface PhilosophyPillar {
   number: string;
   title: string;
@@ -113,12 +138,21 @@ export interface SkillCategory {
   items: string[];
 }
 
+export interface ExperienceLeadershipNote {
+  label: string;
+  organization: string;
+  formerName?: string;
+  role: string;
+  summary: string;
+}
+
 export interface ExperienceEntry {
   organization: string;
   period: string;
   focusTag: string;
   teamScope: string;
   highlights: string[];
+  communityLeadership?: ExperienceLeadershipNote;
 }
 
 export interface EducationEntry {
@@ -168,6 +202,21 @@ export interface PortfolioData {
       subtitle: string;
       contextNote: string;
       days: OnboardingDayPlan[];
+    };
+    moderationCalibration: {
+      id: 'moderation-calibration';
+      docCode: string;
+      title: string;
+      subtitle: string;
+      contextNote: string;
+      tracks: GovernanceTrack[];
+      impactChecks: string[];
+      preventiveGuardrails: {
+        title: string;
+        detail: string;
+      }[];
+      scenarios: CalibrationScenario[];
+      governanceNote: string;
     };
   };
   philosophy: {
@@ -418,6 +467,8 @@ export const portfolioData: PortfolioData = {
         },
       ],
       keyMetrics: ['Cohorts of 8–12', '20–30+ Active Roster', '100+ Total Onboarded'],
+      linkedArtifactId: 'moderation-calibration',
+      linkedArtifactLabel: 'Inspect Interactive Moderation Calibration Guide',
       challenge: {
         summary:
           'High-volume gaming communities run around the clock across time zones, so uneven volunteer judgment can quickly turn minor friction into wider chat problems.',
@@ -472,7 +523,7 @@ export const portfolioData: PortfolioData = {
   sampleArtifacts: {
     sectionHeading: 'Interactive Sample Artifacts',
     sectionSubheading:
-      'Take a closer look at how I put operational documentation together. You can toggle between tiers or onboarding days right here, or hit "Print / Save as PDF" for a clean clipboard copy.',
+      'Take a closer look at how I put operational documentation together. You can toggle between tiers, onboarding days, and calibration scenarios right here, or hit "Print / Save as PDF" for a clean copy.',
     sanitizationNotice:
       'Sanitized Examples Only — All proprietary system codes, internal account details, and property-specific names have been replaced with generic instructional placeholders.',
 
@@ -711,6 +762,127 @@ export const portfolioData: PortfolioData = {
         },
       ],
     },
+
+    moderationCalibration: {
+      id: 'moderation-calibration',
+      docCode: 'SOP-MOD-201 · ILLUSTRATIVE',
+      title: 'Community Governance & De-escalation Calibration Guide',
+      subtitle:
+        'An original training guide for consistent judgment calls and calm de-escalation on live shifts.',
+      contextNote:
+        'Written rules alone leave too much room for guesswork between shifts. I use a two-track rubric like this so moderators have a shared way to judge intent and step in at the right level.',
+      tracks: [
+        {
+          id: 'good-faith',
+          badge: 'Track A · Good-Faith Friction',
+          title: 'Coach & Reset Norms',
+          primaryGoal:
+            'Address an honest mistake early so the channel stays welcoming without losing a helpful member.',
+          signals: [
+            'The member has a steady history in the channel or is genuinely engaged in the discussion.',
+            'Rough phrasing or an off-topic comment looks accidental rather than aimed at anyone.',
+            'The member accepts a quiet nudge and adjusts without pushing back.',
+          ],
+          protocolSteps: [
+            'Remove or hide the message if leaving it up would lower the bar for the channel.',
+            'Send a short, private note stating the rule and why it matters. Skip the lecture and keep it out of public chat.',
+            'Log a brief coaching note so the next shift can tell if the issue repeats.',
+          ],
+          readinessCheck:
+            'The channel standard holds, and a fixable mistake does not turn into a public argument.',
+        },
+        {
+          id: 'bad-faith',
+          badge: 'Track B · Bad-Faith Disruption',
+          title: 'Direct Removal & Escalation',
+          primaryGoal:
+            'Stop deliberate baiting or harassment before it derails a thread and drives regular members out.',
+          signals: [
+            'Deliberate filter evasion (altered spelling, symbol swaps) or insults aimed at specific people.',
+            'Repeated rule-testing after an earlier reminder, or pulling staff into public arguments over policy.',
+            'Posts meant to provoke a reaction rather than take part in the channel.',
+          ],
+          protocolSteps: [
+            'Remove the message right away without debating intent in public chat.',
+            'Apply the timeout, mute, or removal step that matches the account history.',
+            'Save the message context in the log, add any bypassed spelling variants to the filter, and flag the shift lead.',
+          ],
+          readinessCheck:
+            'The thread settles quickly, and incoming moderators have the context they need if the user returns.',
+        },
+      ],
+      impactChecks: [
+        'Does leaving this message up make the space feel hostile or single out a group of members?',
+        'Will regular members hesitate to chime in if this stays up?',
+        'If we let this slide, will everyone else reading along assume the rules do not really apply?',
+      ],
+      preventiveGuardrails: [
+        {
+          title: 'Clear Channel Scope & Opt-In Norms',
+          detail:
+            'Spell out what each channel is for up front and give new members simple opt-in profile tags, like roles or pronouns. When those expectations are built into setup, moderators spend less time policing basics later.',
+        },
+        {
+          title: 'Automated Filter Maintenance',
+          detail:
+            'Back up human judgment with keyword filters that get updated as new workarounds show up. Reliable filters catch severe slurs before they ever hit live chat.',
+        },
+        {
+          title: 'Calm, Low-Emotion De-escalation',
+          detail:
+            'Keep every mod response short and matter-of-fact. Matching an angry tone or arguing policy line by line in public almost always makes the thread harder to recover.',
+        },
+      ],
+      scenarios: [
+        {
+          code: 'CAL-01',
+          title: 'Derogatory Slang From an Active Regular',
+          situation:
+            'During a busy game-night thread, a usually helpful regular uses outdated derogatory slang as a casual joke. It is not aimed at anyone in particular, but two newer members go quiet right afterward.',
+          classification: 'Good-Faith · Coach & Redirect',
+          classificationTone: 'good-faith',
+          recommendedAction: [
+            'Remove the message right away so everyone sees the rule applies to regulars too.',
+            'Send a short private note explaining that the term is off-limits here while recognizing they are normally a solid member of the channel.',
+            'Log the reminder so it is on record, without handing out a harsh penalty on a first slip.',
+          ],
+          toneAndNormNote:
+            'Handling it privately lets a regular fix the mistake without feeling put on blast in front of the channel, while the quick removal shows newer members the line still holds.',
+        },
+        {
+          code: 'CAL-02',
+          title: 'Filter Bypass & Public Rule-Baiting',
+          situation:
+            'A newer account swaps letters to get a banned slur past the keyword filter. After a warning, they reply in general chat demanding that moderators justify why the rule exists.',
+          classification: 'Bad-Faith · Remove & Escalate',
+          classificationTone: 'bad-faith',
+          recommendedAction: [
+            'Delete the bypassed message immediately. Deliberate filter evasion points to bad-faith intent, not an accidental slip.',
+            'Apply the documented timeout or removal directly instead of debating the rule in general chat.',
+            'Add the spelling workaround to the filter list and log the ticket for the incoming shift lead.',
+          ],
+          toneAndNormNote:
+            'Debating someone who is looking for a fight only gives them an audience. Taking action without engaging removes the payoff and keeps the thread focused.',
+        },
+        {
+          code: 'CAL-03',
+          title: 'Heated Disagreement Turning Personal',
+          situation:
+            'Two long-time members start debating a change to the community. The exchange quickly shifts from the proposal to personal jabs, and bystanders begin jumping in to take sides.',
+          classification: 'De-escalation · Calm Reset',
+          classificationTone: 'de-escalation',
+          recommendedAction: [
+            'Step into the thread early using plain, neutral language aimed at the whole channel rather than singling one person out.',
+            'Ask both members to stick to the topic instead of each other, or pause the thread briefly so the room can cool off.',
+            'If either person keeps taking jabs after the reset, move to Track B enforcement and leave a clear handoff note.',
+          ],
+          toneAndNormNote:
+            'A steady, low-key reset usually cools a thread down faster than a stern warning, and stating the boundary clearly makes the next step obvious if the argument keeps going.',
+        },
+      ],
+      governanceNote:
+        'How I run this in training: new moderators review each scenario on their own first and commit to a call, then we compare notes as a group so everyone handles borderline cases the same way.',
+    },
   },
 
   philosophy: {
@@ -819,6 +991,14 @@ export const portfolioData: PortfolioData = {
         'Led front-desk training through the Oracle Opera PMS transition without pausing daily resort operations.',
         'Wrote tiered desk guides separating everyday reservation and folio steps from rare billing exceptions and shift-closing issues.',
       ],
+      communityLeadership: {
+        label: 'Civic & Board Leadership',
+        organization: 'Zion Canyon Visitors Bureau',
+        formerName: 'formerly Chamber of Commerce',
+        role: 'Board Member & Chair',
+        summary:
+          'Conducted B2B outreach with local businesses, coordinated and ran community events and parades, recorded board minutes, and managed event posters and mailing lists.',
+      },
     },
     {
       organization: "Flanigan's Inn Inc.",

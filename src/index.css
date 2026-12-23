@@ -44,12 +44,14 @@
 
   /* When printing a targeted sample artifact, hide everything else and remove outer section spacing */
   body[data-print-target='pms-job-aid'] .no-print-on-artifact,
-  body[data-print-target='onboarding-roadmap'] .no-print-on-artifact {
+  body[data-print-target='onboarding-roadmap'] .no-print-on-artifact,
+  body[data-print-target='moderation-calibration'] .no-print-on-artifact {
     display: none !important;
   }
 
   body[data-print-target='pms-job-aid'] #artifacts,
-  body[data-print-target='onboarding-roadmap'] #artifacts {
+  body[data-print-target='onboarding-roadmap'] #artifacts,
+  body[data-print-target='moderation-calibration'] #artifacts {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
     border-bottom: 0 !important;
@@ -57,22 +59,22 @@
   }
 
   body[data-print-target='pms-job-aid'] #artifacts > div,
-  body[data-print-target='onboarding-roadmap'] #artifacts > div {
+  body[data-print-target='onboarding-roadmap'] #artifacts > div,
+  body[data-print-target='moderation-calibration'] #artifacts > div {
     max-width: 100% !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
 
   body[data-print-target='pms-job-aid'] .artifact-print-list,
-  body[data-print-target='onboarding-roadmap'] .artifact-print-list {
+  body[data-print-target='onboarding-roadmap'] .artifact-print-list,
+  body[data-print-target='moderation-calibration'] .artifact-print-list {
     margin-top: 0 !important;
   }
 
-  body[data-print-target='pms-job-aid'] [data-artifact-card='onboarding-roadmap'] {
-    display: none !important;
-  }
-
-  body[data-print-target='onboarding-roadmap'] [data-artifact-card='pms-job-aid'] {
+  body[data-print-target='pms-job-aid'] [data-artifact-card]:not([data-artifact-card='pms-job-aid']),
+  body[data-print-target='onboarding-roadmap'] [data-artifact-card]:not([data-artifact-card='onboarding-roadmap']),
+  body[data-print-target='moderation-calibration'] [data-artifact-card]:not([data-artifact-card='moderation-calibration']) {
     display: none !important;
   }
 

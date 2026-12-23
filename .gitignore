@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent instructions & voice profile
+AGENTS.md
+VOICE_PROFILE.md

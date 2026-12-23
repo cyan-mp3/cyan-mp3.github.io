@@ -2,23 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckSquare,
+  ChevronDown,
+  ChevronUp,
   Columns,
   FileCheck2,
+  MessageSquare,
   Printer,
   RotateCcw,
+  Scale,
   ShieldCheck,
   Square,
 } from 'lucide-react';
-import { PortfolioData } from '../data/portfolioData';
+import { ArtifactId, PortfolioData } from '../data/portfolioData';
 
 interface SampleArtifactsProps {
   sampleArtifacts: PortfolioData['sampleArtifacts'];
   authorName: string;
-  focusedArtifact?: 'pms-job-aid' | 'onboarding-roadmap' | null;
+  focusedArtifact?: ArtifactId | null;
 }
 
 type PmsViewMode = 'tier-1' | 'tier-2' | 'both';
 type OnboardingDayTab = 'day-1' | 'day-2' | 'day-3';
+type ModerationTab = 'framework' | 'scenarios';
 
 export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
   sampleArtifacts,
@@ -30,6 +35,10 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({
     'd1-1': true,
     'd1-2': true,
+  });
+  const [modTab, setModTab] = useState<ModerationTab>('framework');
+  const [revealedScenarios, setRevealedScenarios] = useState<Record<string, boolean>>({
+    'CAL-01': true,
   });
 
   const printTimeoutRef = useRef<number | null>(null);
@@ -63,7 +72,7 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
     };
   }, []);
 
-  const handlePrintArtifact = (target: 'pms-job-aid' | 'onboarding-roadmap') => {
+  const handlePrintArtifact = (target: ArtifactId) => {
     document.body.dataset.printTarget = target;
     if (printTimeoutRef.current !== null) {
       window.clearTimeout(printTimeoutRef.current);
@@ -82,7 +91,11 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
     setCheckedIds({});
   };
 
-  const { pmsJobAid, onboardingRoadmap } = sampleArtifacts;
+  const toggleScenario = (code: string) => {
+    setRevealedScenarios((prev) => ({ ...prev, [code]: !prev[code] }));
+  };
+
+  const { pmsJobAid, onboardingRoadmap, moderationCalibration } = sampleArtifacts;
 
   const totalOnboardingItems = onboardingRoadmap.days.reduce(
     (sum, day) => sum + day.items.length,
@@ -623,6 +636,413 @@ export const SampleArtifacts: React.FC<SampleArtifactsProps> = ({
                   <p className="font-bold text-[#0f172a]">Trainer / Property Lead Verification</p>
                   <p className="mt-4">Signature: _________________________ Date: __________</p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* =====================================================================
+              ARTIFACT 3: COMMUNITY GOVERNANCE & DE-ESCALATION CALIBRATION GUIDE
+             ===================================================================== */}
+          <div
+            id={moderationCalibration.id}
+            data-artifact-card="moderation-calibration"
+            className={`artifact-print-surface scroll-mt-4 overflow-hidden rounded-2xl border bg-white shadow-editorial transition-all ${
+              focusedArtifact === 'moderation-calibration'
+                ? 'border-[#1d4ed8] ring-2 ring-[#1d4ed8]/20'
+                : 'border-slate-200'
+            }`}
+          >
+            {/* Artifact Header */}
+            <div className="border-b border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-white">
+                      {moderationCalibration.docCode}
+                    </span>
+                    <span className="rounded border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                      Author: {authorName}
+                    </span>
+                    <span className="rounded border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1d4ed8]">
+                      100% Sanitized Sample
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-bold text-[#0f172a] sm:text-2xl">
+                    {moderationCalibration.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
+                    {moderationCalibration.subtitle}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handlePrintArtifact('moderation-calibration')}
+                  className="print-hidden inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d4ed8] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:text-sm"
+                >
+                  <Printer className="h-4 w-4" aria-hidden="true" />
+                  <span>Print / Save as PDF</span>
+                </button>
+              </div>
+
+              <p className="mt-4 rounded-lg border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+                {moderationCalibration.contextNote}
+              </p>
+
+              {/* View Tabs (screen only) */}
+              <div
+                role="group"
+                aria-label="Select Governance Guide View"
+                className="print-hidden mt-5 flex flex-wrap items-center gap-2"
+              >
+                <button
+                  type="button"
+                  aria-pressed={modTab === 'framework'}
+                  onClick={() => setModTab('framework')}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    modTab === 'framework'
+                      ? 'bg-[#1d4ed8] text-white shadow-sm'
+                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                  }`}
+                >
+                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Good-Faith vs. Bad-Faith Matrix</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={modTab === 'scenarios'}
+                  onClick={() => setModTab('scenarios')}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    modTab === 'scenarios'
+                      ? 'bg-[#0f172a] text-white shadow-sm'
+                      : 'border border-slate-200 bg-slate-50 text-[#1e293b] hover:border-[#1d4ed8]/40'
+                  }`}
+                >
+                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Calibration Scenarios ({moderationCalibration.scenarios.length})</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Screen Interactive Content */}
+            <div className="print-hidden p-6 sm:p-8">
+              {modTab === 'framework' ? (
+                <div className="space-y-6">
+                  {/* Side-by-Side Triage Tracks */}
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    {moderationCalibration.tracks.map((track) => (
+                      <div
+                        key={track.id}
+                        className={`rounded-xl border p-5 sm:p-6 ${
+                          track.id === 'good-faith'
+                            ? 'border-blue-200 bg-[#eff6ff]/30'
+                            : 'border-slate-300 bg-[#f8fafc]'
+                        }`}
+                      >
+                        <div className="border-b border-slate-200 pb-4">
+                          <span
+                            className={`inline-block rounded px-2.5 py-0.5 font-mono text-xs font-bold ${
+                              track.id === 'good-faith'
+                                ? 'bg-[#1d4ed8] text-white'
+                                : 'bg-[#0f172a] text-white'
+                            }`}
+                          >
+                            {track.badge}
+                          </span>
+                          <h4 className="mt-2 font-display text-lg font-bold text-[#0f172a]">
+                            {track.title}
+                          </h4>
+                          <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                            {track.primaryGoal}
+                          </p>
+                        </div>
+
+                        <div className="mt-4">
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Key Signals
+                          </p>
+                          <ul className="mt-2 space-y-1.5">
+                            {track.signals.map((signal) => (
+                              <li
+                                key={signal}
+                                className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-sm"
+                              >
+                                <span
+                                  className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    track.id === 'good-faith' ? 'bg-[#1d4ed8]' : 'bg-[#0f172a]'
+                                  }`}
+                                />
+                                <span>{signal}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Response Protocol
+                          </p>
+                          <ol className="mt-2.5 space-y-2">
+                            {track.protocolSteps.map((step, idx) => (
+                              <li
+                                key={step}
+                                className="flex items-start gap-2.5 text-xs leading-relaxed text-[#1e293b] sm:text-sm"
+                              >
+                                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 font-mono text-[11px] font-bold text-[#1d4ed8]">
+                                  {idx + 1}
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+
+                          <div className="mt-3 flex items-start gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-[#0f172a]">
+                            <FileCheck2
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1d4ed8]"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              <strong>Ready Check:</strong> {track.readinessCheck}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* 3-Point Impact Check + Preventive Guardrails */}
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 lg:col-span-5">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
+                        Quick Impact Filter
+                      </p>
+                      <h4 className="mt-1 font-display text-base font-bold text-[#0f172a]">
+                        3 Questions Before Leaving Content Up
+                      </h4>
+                      <ol className="mt-3 space-y-2.5">
+                        {moderationCalibration.impactChecks.map((check, idx) => (
+                          <li
+                            key={check}
+                            className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-[#1e293b] sm:text-sm"
+                          >
+                            <span className="font-mono text-xs font-bold text-[#1d4ed8]">
+                              0{idx + 1}
+                            </span>
+                            <span>{check}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-5 lg:col-span-7">
+                      <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
+                        Preventive Standards
+                      </p>
+                      <h4 className="mt-1 font-display text-base font-bold text-[#0f172a]">
+                        Guardrails &amp; De-escalation Habits
+                      </h4>
+                      <div className="mt-3 space-y-2.5">
+                        {moderationCalibration.preventiveGuardrails.map((item) => (
+                          <div
+                            key={item.title}
+                            className="rounded-lg border border-slate-200 bg-white p-3.5"
+                          >
+                            <p className="text-xs font-bold text-[#0f172a] sm:text-sm">
+                              {item.title}
+                            </p>
+                            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                              {item.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-xs text-slate-600 sm:text-sm">
+                    Select any scenario below to reveal the calibrated response call and rationale used during remote moderator workshops.
+                  </p>
+                  {moderationCalibration.scenarios.map((scenario) => {
+                    const isOpen = Boolean(revealedScenarios[scenario.code]);
+                    const badgeStyle =
+                      scenario.classificationTone === 'good-faith'
+                        ? 'bg-[#eff6ff] text-[#1d4ed8] border-blue-200'
+                        : scenario.classificationTone === 'bad-faith'
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-amber-50 text-amber-800 border-amber-200';
+
+                    return (
+                      <div
+                        key={scenario.code}
+                        className="overflow-hidden rounded-xl border border-slate-200 bg-[#f8fafc]"
+                      >
+                        <div className="bg-white p-5">
+                          <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="flex items-start gap-2.5">
+                              <span className="mt-0.5 shrink-0 rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-[#0f172a]">
+                                {scenario.code}
+                              </span>
+                              <div>
+                                <h4 className="font-display text-base font-bold text-[#0f172a]">
+                                  {scenario.title}
+                                </h4>
+                                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                                  {scenario.situation}
+                                </p>
+                              </div>
+                            </div>
+
+                            <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              onClick={() => toggleScenario(scenario.code)}
+                              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#1e293b] transition-colors hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8]"
+                            >
+                              <span>{isOpen ? 'Hide Calibration Call' : 'Reveal Calibration Call'}</span>
+                              {isOpen ? (
+                                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                              ) : (
+                                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                              )}
+                            </button>
+                          </div>
+                        </div>
+
+                        {isOpen && (
+                          <div className="border-t border-slate-200 p-5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                                Calibrated Call:
+                              </span>
+                              <span
+                                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeStyle}`}
+                              >
+                                {scenario.classification}
+                              </span>
+                            </div>
+
+                            <ol className="mt-3 space-y-1.5">
+                              {scenario.recommendedAction.map((step, idx) => (
+                                <li
+                                  key={step}
+                                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#1e293b] sm:text-sm"
+                                >
+                                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 font-mono text-[11px] font-bold text-[#1d4ed8]">
+                                    {idx + 1}
+                                  </span>
+                                  <span>{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+
+                            <div className="mt-3.5 flex items-start gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
+                              <FileCheck2
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1d4ed8]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                <strong className="text-[#0f172a]">Why this holds the norm:</strong>{' '}
+                                {scenario.toneAndNormNote}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/80 p-3.5 text-xs leading-relaxed text-slate-800">
+                <AlertTriangle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+                  aria-hidden="true"
+                />
+                <span>{moderationCalibration.governanceNote}</span>
+              </div>
+            </div>
+
+            {/* Print-Complete Governance & Calibration Packet (visible when printing) */}
+            <div className="print-only-block hidden p-6">
+              <div className="space-y-5">
+                {moderationCalibration.tracks.map((track) => (
+                  <div
+                    key={`print-${track.id}`}
+                    className="print-avoid-break rounded-lg border border-slate-300 p-4"
+                  >
+                    <p className="font-mono text-xs font-bold uppercase text-[#1d4ed8]">
+                      {track.badge} — {track.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-600">{track.primaryGoal}</p>
+                    <p className="mt-2 text-[11px] font-bold uppercase text-slate-700">Signals:</p>
+                    <ul className="mt-0.5 list-disc space-y-0.5 pl-5 text-xs text-[#1e293b]">
+                      {track.signals.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[11px] font-bold uppercase text-slate-700">Protocol:</p>
+                    <ol className="mt-0.5 list-decimal space-y-0.5 pl-5 text-xs text-[#1e293b]">
+                      {track.protocolSteps.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ol>
+                    <p className="mt-1.5 text-[11px] font-semibold text-[#1d4ed8]">
+                      Ready Check: {track.readinessCheck}
+                    </p>
+                  </div>
+                ))}
+
+                <div className="print-avoid-break rounded-lg border border-slate-300 p-4">
+                  <p className="font-mono text-xs font-bold uppercase text-[#1d4ed8]">
+                    3-Question Impact Filter &amp; Guardrails
+                  </p>
+                  <ol className="mt-1.5 list-decimal space-y-0.5 pl-5 text-xs text-[#1e293b]">
+                    {moderationCalibration.impactChecks.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ol>
+                  <div className="mt-2.5 space-y-1.5 border-t border-slate-200 pt-2">
+                    {moderationCalibration.preventiveGuardrails.map((g) => (
+                      <p key={g.title} className="text-xs text-[#1e293b]">
+                        <strong>{g.title}:</strong> {g.detail}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="print-avoid-break rounded-lg border border-slate-300 p-4">
+                  <p className="font-mono text-xs font-bold uppercase text-[#1d4ed8]">
+                    Cohort Calibration Scenarios
+                  </p>
+                  <div className="mt-2 space-y-3">
+                    {moderationCalibration.scenarios.map((sc) => (
+                      <div
+                        key={`print-${sc.code}`}
+                        className="print-avoid-break border-b border-slate-100 pb-2.5 last:border-b-0"
+                      >
+                        <p className="text-xs font-bold text-[#0f172a]">
+                          [{sc.code}] {sc.title} —{' '}
+                          <span className="text-[#1d4ed8]">{sc.classification}</span>
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-600">{sc.situation}</p>
+                        <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-xs text-[#1e293b]">
+                          {sc.recommendedAction.map((a) => (
+                            <li key={a}>{a}</li>
+                          ))}
+                        </ol>
+                        <p className="mt-1 text-[11px] text-slate-700">
+                          <strong>Norm Note:</strong> {sc.toneAndNormNote}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="text-[11px] font-medium text-slate-700">
+                  {moderationCalibration.governanceNote}
+                </p>
               </div>
             </div>
           </div>
