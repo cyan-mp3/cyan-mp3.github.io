@@ -36,8 +36,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           href="#top"
           className="group flex shrink-0 items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] rounded-md"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0f172a] font-display text-sm font-bold tracking-tight text-white ring-2 ring-[#1d4ed8]/80 transition-transform group-hover:scale-[1.03]">
-            DS
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center motion-safe:animate-float-subtle">
+            <img
+              src="/burning_spellbook_logo.svg"
+              alt=""
+              aria-hidden="true"
+              className="h-9 w-9 object-contain transition-transform group-hover:scale-[1.03]"
+            />
           </span>
           <div className="flex flex-col">
             <span className="whitespace-nowrap font-display text-base font-bold leading-tight text-[#0f172a]">

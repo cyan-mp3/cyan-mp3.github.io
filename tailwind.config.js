@@ -12,6 +12,15 @@ export default {
         editorial: '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
         editorialHover: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04)',
       },
+      keyframes: {
+        floatSubtle: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-2.5px)' },
+        },
+      },
+      animation: {
+        'float-subtle': 'floatSubtle 3.6s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

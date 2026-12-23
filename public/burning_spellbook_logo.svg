@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" fill="none" role="img" aria-label="Burning Spellbook Emblem">
+  <defs>
+    <!-- Vertical arcane flame gradient (ember orange -> golden amber -> cyan tip) -->
+    <linearGradient id="spellFlame" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="55%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#67e8f9" />
+    </linearGradient>
+
+    <!-- Baked-in warm amber glow matching the booklet's CSS drop-shadow -->
+    <filter id="amberGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="blur" />
+      <feFlood flood-color="#f59e0b" flood-opacity="0.45" result="glowColor" />
+      <feComposite in="glowColor" in2="blur" operator="in" result="softGlow" />
+      <feMerge>
+        <feMergeNode in="softGlow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Centered spellbook emblem on a 1:1 transparent canvas -->
+  <g transform="translate(6, 17)" filter="url(#amberGlow)">
+    <!-- Rising arcane flame & floating embers -->
+    <path
+      d="M48 8 C42 20, 34 24, 37 36 C39 42, 44 45, 48 45 C52 45, 57 42, 59 36 C62 24, 54 20, 48 8 Z"
+      fill="url(#spellFlame)"
+      opacity="0.92"
+    />
+    <path
+      d="M48 18 C45 26, 42 30, 44 38 C45 41, 51 41, 52 38 C54 30, 51 26, 48 18 Z"
+      fill="#fef3c7"
+      opacity="0.9"
+    />
+    <circle cx="34" cy="22" r="1.6" fill="#fbbf24" opacity="0.8" />
+    <circle cx="63" cy="19" r="1.4" fill="#67e8f9" opacity="0.85" />
+    <circle cx="56" cy="11" r="1.1" fill="#fde68a" opacity="0.75" />
+
+    <!-- Open antique leather grimoire -->
+    <path
+      d="M16 48 C26 42, 38 43, 48 50 C58 43, 70 42, 80 48 L84 64 C71 58, 58 59, 48 66 C38 59, 25 58, 12 64 Z"
+      fill="#2d1914"
+      stroke="#d4a85e"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M18 47 C27 42, 38 43, 48 49 C58 43, 69 42, 78 47 L80 59 C69 54, 58 55, 48 61 C38 55, 27 54, 16 59 Z"
+      fill="#f3e5c8"
+      stroke="#8a6526"
+      stroke-width="1.2"
+    />
+    <line x1="48" y1="49" x2="48" y2="65" stroke="#8a6526" stroke-width="1.4" />
+
+    <!-- Tiny inked text lines on the open pages -->
+    <path
+      d="M24 50 H40 M23 54 H39 M56 50 H72 M57 54 H73"
+      stroke="#9e7b47"
+      stroke-width="1.1"
+      stroke-linecap="round"
+      opacity="0.75"
+    />
+  </g>
+</svg>
